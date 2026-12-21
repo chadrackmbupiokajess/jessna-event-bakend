@@ -87,6 +87,8 @@ class ModeleAfficheSerializer(serializers.ModelSerializer):
             "image_fond": {"required": False, "allow_null": True},
             "image_complete": {"required": False, "allow_null": True},
             "image_accueil": {"required": False, "allow_null": True},
+            "latitude": {"required": False, "allow_null": True},
+            "longitude": {"required": False, "allow_null": True},
             **{nom: {"required": False, "allow_blank": True} for nom in CHAMPS_TEXTE},
         }
 
@@ -123,6 +125,12 @@ class ModeleAfficheSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError(
                     {"type_affiche": "Les mariés doivent d'abord ajouter leur affiche déjà prête."}
                 )
+        latitude = attrs.get("latitude", getattr(self.instance, "latitude", None))
+        longitude = attrs.get("longitude", getattr(self.instance, "longitude", None))
+        if latitude is not None and not -90 <= latitude <= 90:
+            raise serializers.ValidationError({"latitude": "La latitude doit être comprise entre -90 et 90."})
+        if longitude is not None and not -180 <= longitude <= 180:
+            raise serializers.ValidationError({"longitude": "La longitude doit être comprise entre -180 et 180."})
         return attrs
 
 

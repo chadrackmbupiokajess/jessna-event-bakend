@@ -272,6 +272,8 @@ class ModeleAffiche(Horodatage):
     image_accueil = models.ImageField("photo d'accueil", upload_to=chemin_image_fond, blank=True)
     adresse_salle = models.CharField("adresse de la salle", max_length=180, blank=True, default="")
     ville = models.CharField(max_length=80, blank=True, default="")
+    latitude = models.DecimalField("latitude", max_digits=9, decimal_places=6, blank=True, null=True)
+    longitude = models.DecimalField("longitude", max_digits=9, decimal_places=6, blank=True, null=True)
     maps_url = models.URLField("lien Google Maps", max_length=500, blank=True, default="")
     hashtag = models.CharField(max_length=80, blank=True, default="")
     date_mariage = models.DateField(null=True, blank=True)
