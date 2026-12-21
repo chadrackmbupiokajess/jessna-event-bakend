@@ -21,7 +21,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "0") == "1"
 # une autre machine du réseau (http://192.168.x.x:3000). En production, lister les domaines.
 ALLOWED_HOSTS = env_list(
     "DJANGO_ALLOWED_HOSTS",
-    "*" if DEBUG else "jessnaevent.go.altare.global,jessnaevent.pythonanywhere.com,jessna-event.vercel.app,localhost,127.0.0.1",
+    "*" if DEBUG else "jessnaevent.go.altare.global,event.jessnatech.com,jessnaevent.pythonanywhere.com,jessna-event.vercel.app,localhost,127.0.0.1",
 )
 
 # Next.js transmet /api et /media à Django en indiquant l'adresse d'origine
@@ -112,6 +112,7 @@ CORS_ALLOWED_ORIGINS = env_list(
     "CORS_ALLOWED_ORIGINS",
     ",".join(filter(None, (
         FRONTEND_URL,
+        "https://event.jessnatech.com",
         "https://jessnaevent.go.altare.global",
         "https://jessna-event.vercel.app",
         "https://jessnaevent.pythonanywhere.com",
@@ -120,6 +121,7 @@ CORS_ALLOWED_ORIGINS = env_list(
 CSRF_TRUSTED_ORIGINS = list(dict.fromkeys([
     *CORS_ALLOWED_ORIGINS,
     *env_list("CSRF_TRUSTED_ORIGINS"),
+    "https://event.jessnatech.com",
     "https://jessnaevent.go.altare.global",
 ]))
 
