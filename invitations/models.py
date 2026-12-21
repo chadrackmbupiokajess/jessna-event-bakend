@@ -195,6 +195,25 @@ def chemin_image_fond(instance: "ModeleAffiche", nom_fichier: str) -> str:
     return f"mariages/{instance.mariage_id}/fond/{nom_fichier}"
 
 
+def histoire_initiale():
+    return [
+        {"date": "", "titre": "Notre rencontre", "description": ""},
+        {"date": "", "titre": "Notre premier rendez-vous", "description": ""},
+        {"date": "", "titre": "La demande en mariage", "description": ""},
+    ]
+
+
+def programme_initial():
+    return [
+        {"heure": "", "titre": titre, "description": ""}
+        for titre in ("Accueil", "Cérémonie", "Photos", "Repas", "Remerciements")
+    ]
+
+
+def tenue_couleurs_initiales():
+    return ["#E8D9C5", "#9B7558", "#34443A"]
+
+
 class TypeAffiche(models.TextChoices):
     MODELE = "modele", "Affiche à compléter (textes modifiables)"
     IMAGE = "image", "Affiche déjà prête (image complète)"
@@ -249,6 +268,16 @@ class ModeleAffiche(Horodatage):
     tenue = models.CharField(
         "tenue conseillée (facultatif)", max_length=80, blank=True, default=""
     )
+
+    image_accueil = models.ImageField("photo d'accueil", upload_to=chemin_image_fond, blank=True)
+    adresse_salle = models.CharField("adresse de la salle", max_length=180, blank=True, default="")
+    ville = models.CharField(max_length=80, blank=True, default="")
+    maps_url = models.URLField("lien Google Maps", max_length=500, blank=True, default="")
+    hashtag = models.CharField(max_length=80, blank=True, default="")
+    date_mariage = models.DateField(null=True, blank=True)
+    histoire = models.JSONField(default=histoire_initiale, blank=True)
+    programme = models.JSONField(default=programme_initial, blank=True)
+    tenue_couleurs = models.JSONField(default=tenue_couleurs_initiales, blank=True)
 
     # Les mariés
     nom_marie = models.CharField("nom du marié", max_length=60)

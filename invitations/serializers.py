@@ -86,6 +86,7 @@ class ModeleAfficheSerializer(serializers.ModelSerializer):
         extra_kwargs = {
             "image_fond": {"required": False, "allow_null": True},
             "image_complete": {"required": False, "allow_null": True},
+            "image_accueil": {"required": False, "allow_null": True},
             **{nom: {"required": False, "allow_blank": True} for nom in CHAMPS_TEXTE},
         }
 
@@ -94,6 +95,10 @@ class ModeleAfficheSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("L'image dépasse 25 Mo. Choisis une image plus légère.")
 
     def validate_image_fond(self, image):
+        self._verifier_taille(image)
+        return optimiser_image(image) if image else image
+
+    def validate_image_accueil(self, image):
         self._verifier_taille(image)
         return optimiser_image(image) if image else image
 

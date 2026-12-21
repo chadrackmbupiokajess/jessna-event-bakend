@@ -447,5 +447,6 @@ class InvitationPubliqueView(APIView):
                 "invite": InvitePubliqueSerializer(invite, context={"request": request}).data,
                 "photos": photos,
                 "ecosysteme": ParametresEcosystemSerializer(ParametresEcosystem.charger()).data,
+                "mariage": {"date": invite.mariage.date.isoformat()},
             }
         )
