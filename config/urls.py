@@ -23,5 +23,6 @@ urlpatterns = [
     path("api/", include("invitations.urls")),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Les photos publiques sont stockées sur le disque persistant de l'application
+# Altare. Django doit donc les servir aussi en production (DEBUG reste à 0).
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

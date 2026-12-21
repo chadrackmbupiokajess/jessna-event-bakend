@@ -102,7 +102,9 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-MEDIA_URL = "media/"
+# Altare fournit un disque persistant à l'application : les uploads y restent
+# dans media/ entre les redémarrages et sont reliés aux lignes SQL par leur chemin.
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
