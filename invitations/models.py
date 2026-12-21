@@ -246,6 +246,9 @@ class ModeleAffiche(Horodatage):
         max_length=240,
         default="Kwa furaha kubwa tunakualika kushuhudia muungano wa wawili wanaopendana",
     )
+    tenue = models.CharField(
+        "tenue conseillée (facultatif)", max_length=80, blank=True, default=""
+    )
 
     # Les mariés
     nom_marie = models.CharField("nom du marié", max_length=60)

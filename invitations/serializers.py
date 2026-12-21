@@ -198,7 +198,14 @@ class NouveauMariageSerializer(serializers.Serializer):
                 "Utilise seulement des lettres, des chiffres et les signes @ . + - _ (sans espace)."
             )
         if User.objects.filter(username__iexact=valeur).exists():
-            raise serializers.ValidationError("Ce nom d'utilisateur est déjà pris.")
+            suffixe = 2
+            while True:
+                fin = f"-{suffixe}"
+                candidat = f"{valeur[:150 - len(fin)]}{fin}"
+                if not User.objects.filter(username__iexact=candidat).exists():
+                    valeur = candidat
+                    break
+                suffixe += 1
         return valeur
 
     def validate(self, attrs):

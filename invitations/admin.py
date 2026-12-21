@@ -15,7 +15,7 @@ class ModeleAfficheInline(admin.StackedInline):
     fieldsets = [
         ("Affiche envoyée", {"fields": ["type_affiche", "image_complete", "position_qr"]}),
         ("Image", {"fields": ["image_fond"]}),
-        ("En-tête", {"fields": ["titre_manuscrit", "titre_principal", "message"]}),
+        ("En-tête", {"fields": ["titre_manuscrit", "titre_principal", "message", "tenue"]}),
         ("Les mariés", {"fields": ["nom_marie", "liaison", "nom_mariee"]}),
         ("Bandeau", {"fields": ["bandeau_titre", "bandeau_sous_titre"]}),
         ("Date et heure", {"fields": ["jour", "mois_annee", "heure_ceremonie", "moment_ceremonie"]}),
