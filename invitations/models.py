@@ -211,7 +211,11 @@ def programme_initial():
 
 
 def tenue_couleurs_initiales():
-    return ["#E8D9C5", "#9B7558", "#34443A"]
+    return [
+        {"nom": "Beige", "couleur": "#E8D9C5"},
+        {"nom": "Marron", "couleur": "#9B7558"},
+        {"nom": "Vert profond", "couleur": "#34443A"},
+    ]
 
 
 class TypeAffiche(models.TextChoices):
@@ -266,7 +270,7 @@ class ModeleAffiche(Horodatage):
         default="Kwa furaha kubwa tunakualika kushuhudia muungano wa wawili wanaopendana",
     )
     tenue = models.CharField(
-        "tenue conseillée (facultatif)", max_length=80, blank=True, default=""
+        "tenue conseillée (facultatif)", max_length=500, blank=True, default=""
     )
 
     image_accueil = models.ImageField("photo d'accueil", upload_to=chemin_image_fond, blank=True)
