@@ -318,6 +318,7 @@ class InviteSerializer(serializers.ModelSerializer):
 
 
 class TableSerializer(serializers.ModelSerializer):
+    nom = serializers.CharField(max_length=34, required=False, allow_blank=True)
     places_attribuees = serializers.SerializerMethodField()
 
     class Meta:

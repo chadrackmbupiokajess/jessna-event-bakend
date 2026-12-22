@@ -233,6 +233,15 @@ class AfficheView(DansMonMariage, generics.RetrieveUpdateAPIView):
     (multipart « image_fond » ou « image_complete », convertie et compressée à l'arrivée)."""
 
     serializer_class = ModeleAfficheSerializer
+
+    def perform_update(self, serializer):
+        modele = serializer.save()
+        # La date saisie dans l'affiche est aussi la date de référence du mariage.
+        # Les listes, le compte à rebours et l'invitation publique lisent Mariage.date.
+        date_mariage = serializer.validated_data.get("date_mariage")
+        if date_mariage is not None and modele.mariage.date != date_mariage:
+            modele.mariage.date = date_mariage
+            modele.mariage.save(update_fields=["date"])
     parser_classes = [JSONParser, MultiPartParser, FormParser]
     http_method_names = ["get", "patch", "head", "options"]
 
