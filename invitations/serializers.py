@@ -168,6 +168,7 @@ class MariageSerializer(serializers.ModelSerializer):
     proprietaire = serializers.CharField(source="proprietaire.get_username", read_only=True)
     nom_marie = serializers.SerializerMethodField()
     nom_mariee = serializers.SerializerMethodField()
+    date = serializers.SerializerMethodField()
 
     class Meta:
         model = Mariage
@@ -186,6 +187,11 @@ class MariageSerializer(serializers.ModelSerializer):
     def get_nom_mariee(self, obj):
         a = self._affiche(obj)
         return a.nom_mariee if a else ""
+
+    def get_date(self, obj):
+        affiche = self._affiche(obj)
+        date = affiche.date_mariage if affiche and affiche.date_mariage else obj.date
+        return date.isoformat()
 
     def get_stats(self, obj):
         return obj.stats()

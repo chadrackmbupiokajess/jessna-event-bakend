@@ -441,6 +441,7 @@ class InvitationPubliqueView(APIView):
             Invite.objects.select_related("mariage"), code=normaliser_code(code)
         )
         affiche, _ = ModeleAffiche.objects.get_or_create(mariage=invite.mariage)
+        date_mariage = affiche.date_mariage or invite.mariage.date
         photos = [
             {
                 "id": photo.id,
@@ -456,6 +457,6 @@ class InvitationPubliqueView(APIView):
                 "invite": InvitePubliqueSerializer(invite, context={"request": request}).data,
                 "photos": photos,
                 "ecosysteme": ParametresEcosystemSerializer(ParametresEcosystem.charger()).data,
-                "mariage": {"date": invite.mariage.date.isoformat()},
+                "mariage": {"date": date_mariage.isoformat()},
             }
         )
