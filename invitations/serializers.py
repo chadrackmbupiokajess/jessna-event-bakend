@@ -261,7 +261,7 @@ class InviteSerializer(serializers.ModelSerializer):
     url_qr = serializers.SerializerMethodField()
     image_invitation = serializers.SerializerMethodField()
     table_numero = serializers.CharField(
-        required=False, allow_null=True, allow_blank=False, max_length=20, write_only=True
+        required=False, allow_null=True, allow_blank=False, max_length=34, write_only=True
     )
 
     class Meta:
@@ -338,8 +338,8 @@ class TableSerializer(serializers.ModelSerializer):
         numero = numero.strip()
         if not numero:
             raise serializers.ValidationError("Indique le nom ou le numéro de la table.")
-        if len(numero) > 20:
-            raise serializers.ValidationError("20 caractères maximum.")
+        if len(numero) > 34:
+            raise serializers.ValidationError("34 caractères maximum.")
         return numero
 
 

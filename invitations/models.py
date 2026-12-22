@@ -373,7 +373,7 @@ class PhotoJointe(Horodatage):
 # ---------------------------------------------------------------------------
 class Table(models.Model):
     mariage = models.ForeignKey(Mariage, on_delete=models.CASCADE, related_name="tables")
-    numero = models.CharField("numéro", max_length=20)
+    numero = models.CharField("numéro", max_length=34)
     nom = models.CharField(max_length=60, blank=True, help_text="Ex. « Table des parents »")
     capacite = models.PositiveSmallIntegerField("capacité", default=10)
 
